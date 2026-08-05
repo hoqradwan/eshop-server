@@ -3,7 +3,7 @@ import httpStatus from "http-status";
 import catchAsync from "../../utils/catchAsync";
 import sendResponse from "../../utils/sendResponse";
 import { Request, Response } from "express";
-import { createProductToDB, deleteSingleProductFromDB, getAllProductsFromDB, getSingleProductFromDB,  } from "./product.service";
+import { createProductToDB, deleteSingleProductFromDB, getAllProductsFromDB, getSingleProductFromDB, updateSingleProductInDB,  } from "./product.service";
 
 export const createProduct = catchAsync(async (req: Request, res: Response) => {
   const formattedProductData = JSON.parse(req.body.data);
@@ -32,12 +32,12 @@ export const updateSingleProduct = catchAsync(async (req: Request, res: Response
             Array.isArray((req.files as { [fieldname: string]: Express.Multer.File[] })["image"])
             ? ((req.files as { [fieldname: string]: (Express.Multer.File & { location?: string })[] })["image"][0].location ?? null)
             : null;
-  const result = await createProductToDB(formattedProductData, image);
+  const result = await updateSingleProductInDB(req.params.id, formattedProductData, image);
 
   sendResponse(res, {
     statusCode: httpStatus.CREATED,
     success: true,
-    message: "Product created successfully",
+    message: "Product updated successfully",
     data: result,
   });
 });

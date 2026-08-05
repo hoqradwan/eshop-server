@@ -83,6 +83,14 @@ export const getSingleProductFromDB = async (id: string) => {
   const product = await Product.findById(id);
   return product;
 };
+export const updateSingleProductInDB = async (id: string, productData: Partial<IProduct>, image: string | null) => {
+  const product = await Product.findByIdAndUpdate(
+    id,
+    { ...productData, thumbnail: image },
+    { new: true }
+  );
+  return product;
+};
 export const deleteSingleProductFromDB = async (id: string) => {
   const product = await Product.findByIdAndDelete(id);
   return product;
