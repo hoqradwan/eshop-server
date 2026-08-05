@@ -1,48 +1,75 @@
-import mongoose, { Schema } from "mongoose";
+import { Schema, model } from "mongoose";
 
-const orderSchema = new Schema(
+const OrderSchema = new Schema(
   {
-    user: {
+    orderNumber: {
+      type: String,
+      required: true,
+      unique: true,
+    },
+
+    customer: {
       type: Schema.Types.ObjectId,
       ref: "User",
       required: true,
     },
 
-    products: [
-      {
-        product: {
-          type: Schema.Types.ObjectId,
-          ref: "Product",
-          required: true,
-        },
-        quantity: {
-          type: Number,
-          required: true,
-          min: 1,
-          default: 1,
-        },
-      },
-    ],
+    address: {
+      type: Schema.Types.ObjectId,
+      ref: "Address",
+      required: true,
+    },
 
-    totalAmount: {
+    subtotal: {
       type: Number,
       required: true,
     },
+
+    shippingCharge: {
+      type: Number,
+      default: 0,
+    },
+
+    discount: {
+      type: Number,
+      default: 0,
+    },
+
+    total: {
+      type: Number,
+      required: true,
+    },
+
+    paymentMethod: {
+      type: String,
+      enum: ["cod", "sslcommerz", "stripe"],
+      default: "cod",
+    },
+
+    paymentStatus: {
+      type: String,
+      enum: ["pending", "paid", "failed"],
+      default: "pending",
+    },
+
     orderStatus: {
       type: String,
-      enum: ["processing", "confirmed", "completed", "cancelled"],
-      default: "processing",
+      enum: [
+        "pending",
+        "confirmed",
+        "processing",
+        "shipped",
+        "delivered",
+        "cancelled",
+      ],
+      default: "pending",
     },
-    paymentTransactionId: { //🔗 Same as PaymentId of kappes
-      type: Schema.Types.ObjectId,
-      ref: 'PaymentTransaction',
-    },
-    address :{
-      type: String,
-      required: true,
-    }
+
+    note: String,
   },
-  { timestamps: true }
+  {
+    timestamps: true,
+  }
 );
 
-export const Order = mongoose.model("Order", orderSchema);
+export const Order = model("Order", OrderSchema);

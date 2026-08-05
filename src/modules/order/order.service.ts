@@ -32,7 +32,7 @@ export const createOrderInToDB = async (
         throw new AppError(400, "Insufficient stock");
       }
 
-      totalAmount += product.price * item.quantity;
+      totalAmount += product.price as number * item.quantity;
       orderProducts.push({
         product: product._id,
         quantity: item.quantity,

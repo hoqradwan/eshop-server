@@ -4,7 +4,7 @@ import bcrypt from "bcrypt";
 const userSchema = new Schema({
     name: { type: String, required: true },
     email: { type: String, required: true, unique: true },
-    password: { type: String, required: true },
+    password: { type: String, required: true},
     role: { type: String, required: true, enum: ["user", "admin"], default: "user" },
     stripe_customer_id: {
       // > stripe er customer id ...
@@ -12,6 +12,7 @@ const userSchema = new Schema({
       required: false,
       default: null,
     },
+    phone:{ type: String, required: false },
 }, { timestamps: true });
 
 export const User = mongoose.model('User', userSchema);

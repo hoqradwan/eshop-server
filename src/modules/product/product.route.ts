@@ -1,13 +1,16 @@
 import express from "express";
-import { createProduct, getAllProducts } from "./product.controller";
+import { createProduct, deleteSingleProduct, getAllProducts, getSingleProduct, updateSingleProduct } from "./product.controller";
 import { validateRequest } from "../../middlewares/validateRequest";
 import { productValidationSchema } from "./product.validation";
 import { auth } from "../../middlewares/auth";
 import upload from "../../middlewares/fileUploadNormal";
 const router = express.Router();
 
-router.post("/",  auth("admin"),  upload.fields([{ name: "image", maxCount: 5 }]), createProduct);
-router.get("/", auth("admin"), getAllProducts);
+router.post("/", upload.fields([{ name: "image", maxCount: 5 }]), createProduct);
+router.get("/:id", getSingleProduct);
+router.post("/:id", upload.fields([{ name: "image", maxCount: 5 }]), updateSingleProduct);
+router.delete("/:id", deleteSingleProduct);
+router.get("/", getAllProducts);
 
 export const productRoutes = router;
 // validateRequest(productValidationSchema),

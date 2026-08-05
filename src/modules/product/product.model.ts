@@ -1,37 +1,111 @@
-import mongoose, { Schema } from "mongoose";
+import { Schema, model } from "mongoose";
 
-const productSchema = new Schema(
+const ProductSchema = new Schema(
   {
+    category: {
+      type: Schema.Types.ObjectId,
+      ref: "Category",
+      required: true,
+      index: true,
+    },
+
+    brand: {
+      type: Schema.Types.ObjectId,
+      ref: "Brand",
+      index: true,
+    },
+
     name: {
       type: String,
       required: true,
       trim: true,
     },
-    image: {
+
+    // slug: {
+    //   type: String,
+    //   // required: true,
+    //   unique: true,
+    //   lowercase: true,
+    //   trim: true,
+    //   index: true,
+    // },
+
+    // sku: {
+    //   type: String,
+    //   unique: true,
+    //   sparse: true,
+    //   uppercase: true,
+    // },
+
+    shortDescription: {
       type: String,
-      default: null,
+      trim: true,
     },
+
     description: {
+      type: String,
+    },
+
+    thumbnail: {
       type: String,
       required: true,
     },
+
+    image: {
+      type: [String],
+      default: [],
+    },
+
     price: {
       type: Number,
       required: true,
-      default: 0,
-    },
-    stock: {
-      type: Number,
-      required: true,
       min: 0,
-      default: 0,
     },
+
     discountPrice: {
       type: Number,
       default: 0,
+      min: 0,
+    },
+
+    quantity: {
+      type: Number,
+      required: true,
+      default: 0,
+      min: 0,
+    },
+
+    weight: {
+      type: Number,
+      default: 0,
+    },
+
+    tags: {
+      type: [String],
+      default: [],
+    },
+
+    // Flexible specifications
+    attributes: {
+      type: Map,
+      of: Schema.Types.Mixed,
+      default: {},
+    },
+
+    featured: {
+      type: Boolean,
+      default: false,
+    },
+
+    status: {
+      type: String,
+      enum: ["draft", "published", "out_of_stock"],
+      default: "draft",
     },
   },
-  { timestamps: true }
+  {
+    timestamps: true,
+  }
 );
 
-export const Product = mongoose.model("Product", productSchema);
+export const Product = model("Product", ProductSchema);
